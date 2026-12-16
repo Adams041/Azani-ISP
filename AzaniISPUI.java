@@ -120,7 +120,13 @@ public class AzaniISPUI {
         tabs.addTab("Site assessment", createAssessmentPanel());
         tabs.addTab("Payments", createPaymentsPanel());
         tabs.addTab("Billing & upgrades", createBillingPanel());
-        tabs.addTab("Reports", createReportsPanel());
+        JPanel reportsPanel = createReportsPanel();
+        tabs.addTab("Reports", reportsPanel);
+        tabs.addChangeListener(e -> {
+            if (tabs.getSelectedComponent() == reportsPanel && connection != null) {
+                loadReport();
+            }
+        });
         root.add(tabs, BorderLayout.CENTER);
 
         status.setBorder(BorderFactory.createEmptyBorder(8, 14, 8, 14));
@@ -893,7 +899,9 @@ public class AzaniISPUI {
     }
 
     private void setReportData(Object value) {
-        setTable(reportTable, (TableData) value);
+        TableData data = (TableData) value;
+        setTable(reportTable, data);
+        status.setText("Report loaded: " + data.rows.length + " row(s).");
     }
 
     private void setTable(JTable table, TableData data) {

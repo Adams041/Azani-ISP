@@ -2,10 +2,6 @@
 
 SCO 200 Object Oriented Programming II project for managing Azani ISP institution accounts, infrastructure assessments, payments and internet services.
 
-## Assignment specification
-
-The original project brief is included at [`docs/AZANI_INTERNET_SERVICE_PROVIDER_INFORMATION_SYSTEM.pdf`](docs/AZANI_INTERNET_SERVICE_PROVIDER_INFORMATION_SYSTEM.pdf). Use it as the source of the required business rules and functionality.
-
 ## Features
 
 - Register institutions and contact people.
@@ -19,35 +15,37 @@ The original project brief is included at [`docs/AZANI_INTERNET_SERVICE_PROVIDER
 ## Requirements
 
 - Java 8 or later.
+- Maven 3.6 or later.
 - MySQL Server.
-- MySQL Connector/J JAR.
 
 ## Database setup
 
 Run `schema.sql` in MySQL Workbench or from the MySQL command line. The script creates the `azani_isp` database and its tables.
 
-The application defaults to `jdbc:mysql://localhost:3306/azani_isp`, user `root`, and an empty password. To use different settings, define:
+The application defaults to `jdbc:mysql://localhost:3306/azani_isp`, user `root`, and an empty password. Ensure the MySQL server is running before opening the application. To use different settings, define:
 
 - `AZANI_DB_URL`
 - `AZANI_DB_USER`
 - `AZANI_DB_PASSWORD`
 
-## Compile and run the desktop UI
+## Open the desktop UI
 
-Place the MySQL Connector/J JAR in the project directory (replace `mysql-connector-j.jar` with its filename).
-
-On Linux/macOS:
+Maven downloads MySQL Connector/J and compiles the project:
 
 ```sh
-javac -cp mysql-connector-j.jar AzaniISPUI.java
-java -cp .:mysql-connector-j.jar AzaniISPUI
+mvn clean compile exec:java
 ```
 
-On Windows:
+On Windows PowerShell, use the same command:
 
-```bat
-javac -cp mysql-connector-j.jar AzaniISPUI.java
-java -cp .;mysql-connector-j.jar AzaniISPUI
+```powershell
+mvn clean compile exec:java
 ```
 
-The existing terminal version can also be started with the same classpath and `AzaniISP` as the main class.
+After connecting, open the **Reports** tab to run the selected report automatically, or choose another report and click **Run report** to refresh it. The report table shows column headers even when there are no matching records. Use **Export CSV** to save the displayed report.
+
+The existing console version can also be started with Maven:
+
+```sh
+mvn exec:java -Dexec.mainClass=AzaniISP
+```
