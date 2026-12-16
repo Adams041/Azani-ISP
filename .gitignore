@@ -1,0 +1,6 @@
+target/
+*.class
+.idea/
+.vscode/
+.env
+azani-report.csv
