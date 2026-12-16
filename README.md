@@ -2,6 +2,10 @@
 
 SCO 200 Object Oriented Programming II project for managing Azani ISP institution accounts, infrastructure assessments, payments and internet services.
 
+## Assignment specification
+
+The original project brief is included at [`docs/AZANI_INTERNET_SERVICE_PROVIDER_INFORMATION_SYSTEM.pdf`](docs/AZANI_INTERNET_SERVICE_PROVIDER_INFORMATION_SYSTEM.pdf). Use it as the source of the required business rules and functionality.
+
 ## Features
 
 - Register institutions and contact people.
